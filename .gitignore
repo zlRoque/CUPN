@@ -1,0 +1,11 @@
+# Gemini / AI artifacts
+.gemini/
+brain/
+**/brain/
+
+# IDE files
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store

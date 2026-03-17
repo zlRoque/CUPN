@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUPN - Universidad</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+
+                <div class="cupn-logo-circle">
+                    <span>CUPN</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#oferta">OFERTA ACADÉMICA</a></li>
+                <li><a href="#preparatoria">PREPARATORIA</a></li>
+                <li><a href="prepa/login.html" class="nav-plat-link">PLATAFORMA PREPA</a></li>
+                <li><a href="#simuladores">SIMULADORES</a></li>
+                <li><a href="#aplicaciones">APLICACIONES</a></li>
+                <!-- Más + dropdown -->
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-dropdown-trigger">MÁS + ▾</a>
+                    <ul class="nav-dropdown-menu nav-dropdown-menu--right">
+                        <li><a href="#">CUPNTV</a></li>
+                        <li><a href="#">Validación de Certificados de Preparatoria</a></li>
+                        <li><a href="#">Facturación electrónica en línea</a></li>
+                        <li><a href="#">Solicitud de Reembolso</a></li>
+                        <li><a href="#">Aclaración de Pagos</a></li>
+                        <li><a href="#">Solicitud de Constancia Especial</a></li>
+                        <li><a href="#">Reglamento Escolar</a></li>
+                        <li><a href="#">Agenda tu cita</a></li>
+                        <li><a href="#">Canje de Pago</a></li>
+                        <li><a href="#">Cédula Profesional</a></li>
+                        <li><a href="#">Contáctanos</a></li>
+                        <li><a href="#">Paleta de Colores Institucional</a></li>
+                        <li><a href="#">Imagen Gráfica Institucional</a></li>
+                        <li><a href="#">Programas de estudio</a></li>
+                        <li><a href="#">Programa de Estudio en Video</a></li>
+                        <li><a href="#">Servicios Escolares</a></li>
+                        <li><a href="#">Servicio Social</a></li>
+                        <li><a href="#">Titulación</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="#inscripcion" class="btn btn-green">INSCRIPCIÓN</a>
+            </div>
+
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!--Carousel -->
+    <section class="hero" id="hero">
+
+        <div class="hero-bg-carousel" id="heroCarousel">
+            <div class="hero-slide active" style="background-image: url('assets/img/hero_campus.png');">
+            </div>
+            <div class="hero-slide" style="background-image: url('assets/img/hero_library.png');">
+            </div>
+            <div class="hero-slide" style="background-image: url('assets/img/hero_classroom.png');">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitle">UNA NUEVA META POR CUMPLIR</h1>
+                <p class="hero-subtitle" id="heroSubtitle">
+                    ¡INSCRÍBETE YA! Licenciaturas, Ingenierías y T.S.U. con reconocimiento oficial por la SEP. Dale a tu
+                    vida la formación profesional necesaria.
+                </p>
+                <div class="hero-actions">
+                    <a href="#inscripcion" class="btn btn-green">INSCRÍBETE AQUÍ</a>
+                    <a href="#oferta" class="btn btn-outline-white">OFERTA ACADÉMICA</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-controls">
+            <button class="hero-arrow prev-hero" onclick="prevHeroSlide()">❮</button>
+            <div class="hero-dots" id="heroDots">
+                <span class="dot active" onclick="goToHeroSlide(0)"></span>
+                <span class="dot" onclick="goToHeroSlide(1)"></span>
+                <span class="dot" onclick="goToHeroSlide(2)"></span>
+            </div>
+            <button class="hero-arrow next-hero" onclick="nextHeroSlide()">❯</button>
+        </div>
+
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <!-- - CatalogOferta Academica  -->
+    <section class="oferta-section" id="oferta">
+
+        <h2 class="section-title" style="text-align:center; margin-bottom:0.5rem;">Oferta Académica</h2>
+        <p style="text-align:center; color:#6B7280; margin-bottom:3rem;">Explora nuestras modalidades Ejecutiva y En
+            Línea</p>
+
+        <!-- T.S.U. -->
+        <div class="carousel-row" id="tsu">
+            <h3 class="row-title">Técnico Superior Universitario (T.S.U.)</h3>
+            <div class="carousel-container" id="tsu-carousel">
+                <div class="carousel-track"></div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+            </div>
+        </div>
+
+        <!-- Licenciaturas Ejecutivas -->
+        <div class="carousel-row" id="licenciaturas">
+            <h3 class="row-title">
+                Licenciaturas
+                <span class="modality-badge modality-ejecutiva">EJECUTIVA</span>
+            </h3>
+            <div class="carousel-container" id="lic-ejecutiva-carousel">
+                <div class="carousel-track"></div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+            </div>
+        </div>
+
+        <!-- Licenciaturas En Línea -->
+        <div class="carousel-row">
+            <h3 class="row-title">
+                Licenciaturas
+                <span class="modality-badge modality-online">EN LÍNEA</span>
+            </h3>
+            <div class="carousel-container" id="lic-online-carousel">
+                <div class="carousel-track"></div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+            </div>
+        </div>
+
+        <!-- Ingenierías Ejecutivas -->
+        <div class="carousel-row" id="ingenierias">
+            <h3 class="row-title">
+                Ingenierías
+                <span class="modality-badge modality-ejecutiva">EJECUTIVA</span>
+            </h3>
+            <div class="carousel-container" id="ing-ejecutiva-carousel">
+                <div class="carousel-track"></div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+            </div>
+        </div>
+
+        <!-- Ingenierías En Línea -->
+        <div class="carousel-row">
+            <h3 class="row-title">
+                Ingenierías
+                <span class="modality-badge modality-online">EN LÍNEA</span>
+            </h3>
+            <div class="carousel-container" id="ing-online-carousel">
+                <div class="carousel-track"></div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+            </div>
+        </div>
+
+        <!-- Especialidades -->
+        <div class="carousel-row" id="especialidades">
+            <h3 class="row-title">
+                Especialidades
+                <span class="modality-badge modality-ejecutiva">EJECUTIVA</span>
+            </h3>
+            <div class="carousel-container" id="esp-carousel">
+                <div class="carousel-track"></div>
+                <button class="carousel-btn prev-btn">❮</button>
+                <button class="carousel-btn next-btn">❯</button>
+            </div>
+        </div>
+
+        <!-- Preparatoria anchor only (no carousel) -->
+        <div id="preparatoria"></div>
+
+    </section>
+
+    <!--Registro -->
+    <section class="registration-section" id="inscripcion">
+        <div class="registration-container">
+            <div class="quick-reg-card-horizontal">
+                <h3>Inscripción Rápida</h3>
+                <p>Déjanos tus datos y un asesor se pondrá en contacto contigo a la brevedad.</p>
+                <form id="quickRegForm" onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos pronto.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Teléfono a 10 dígitos" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Carrera de interés</option>
+                                <optgroup label="Ingenierías">
+                                    <option value="ing-mantenimiento">Ing. en Mantenimiento Industrial</option>
+                                    <option value="ing-ti">Ing. en T.I. e Innovación Digital</option>
+                                    <option value="ing-civil">Ing. Civil</option>
+                                    <option value="ing-logistica">Ing. en Logística Internacional</option>
+                                </optgroup>
+                                <optgroup label="Licenciaturas">
+                                    <option value="lic-negocios">Lic. en Negocios y Mercadotecnia</option>
+                                    <option value="lic-contaduria">Lic. en Contaduría</option>
+                                    <option value="lic-administracion">Lic. en Administración</option>
+                                    <option value="lic-bienestar">Lic. en Gestión del Bienestar</option>
+                                    <option value="lic-turismo">Lic. en Gestión Turística</option>
+                                    <option value="lic-gastronomia">Lic. en Gastronomía</option>
+                                </optgroup>
+                                <optgroup label="Técnico Superior Universitario (T.S.U.)">
+                                    <option value="tsu-software">T.S.U. en Desarrollo de Software</option>
+                                    <option value="tsu-mecatronica">T.S.U. en Mecatrónica</option>
+                                    <option value="tsu-administracion">T.S.U. en Administración y Logística</option>
+                                    <option value="tsu-gastronomia">T.S.U. en Gastronomía</option>
+                                    <option value="tsu-energias">T.S.U. en Energías Renovables</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-green"
+                                style="width: 100%; border-radius: 8px; height: 100%;">ENVIAR
+                                DATOS</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <div id="chatOverlay" class="chat-glass-overlay">
+        <div class="chat-gpt-container">
+            <div class="chat-header">
+                <div>
+                    <strong>CUPN Asistente IA</strong>
+                    <span style="font-size: 0.8rem; opacity: 0.8; display: block;">Impulsado por Inteligencia
+                        Artificial</span>
+                </div>
+                <button class="close-chat-btn" onclick="toggleChat()">✕</button>
+            </div>
+
+            <div class="chat-body" id="chatBody">
+                <div class="bot-start">
+                    <div class="bot-avatar">C</div>
+                    <div class="bot-msg">¡Hola! Soy el asistente virtual de CUPN. ¿En qué te puedo ayudar hoy?
+                        Pregúntame sobre inscripciones, costos o nuestras carreras.</div>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <div class="input-wrapper">
+                    <input type="text" id="chatInput" placeholder="Envía un mensaje a Asistente CUPN..."
+                        onkeypress="handleChatEnter(event)">
+                    <button class="send-btn" onclick="sendChatMessage()">➤</button>
+                </div>
+                <div class="chat-disclaimer">El asistente puede cometer errores. Considera verificar la información
+                    oficial.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- bubble-->
+    <div class="chat-bubble" id="chatBubble" onclick="toggleChat()">
+        <span style="font-size: 1.5rem;">✨</span> Chat Inteligente
+    </div>
+
+    <footer class="landing-footer">
+        <div
+            style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <p>&copy; <span id="year"></span> Centro Universitario Paso del Norte (CUPN). Todos los derechos reservados.
+            </p>
+            <div>
+                <a href="prepa/login.html"
+                    style="color: var(--cupn-green); text-decoration: none; font-weight: bold;">Acceso
+                    Alumnos — Plataforma Prepa</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/landing.js"></script>
+</body>
+
+</html>

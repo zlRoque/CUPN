@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso — Plataforma Preparatoria CUPN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/prepa.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+        <!-- Lado Izquierdo Branding & Info -->
+        <div class="login-info">
+            <div class="login-logo">CUPN</div>
+            <h1>Bienvenido a la <br> <span style="color: var(--green);">Plataforma Prepa</span></h1>
+            <p>Gestiona tus calificaciones, horarios y materiales de estudio en un solo lugar diseñado para tu éxito
+                académico.</p>
+
+            <div class="login-features-minimal">
+                <div class="feat-item">
+                    <span>📊</span>
+                    <h4>Calificaciones</h4>
+                    <p>Consulta tus parciales en tiempo real con semáforo de desempeño.</p>
+                </div>
+                <div class="feat-item">
+                    <span>📅</span>
+                    <h4>Horarios</h4>
+                    <p>Visualiza tu semana académica organizada por materia y aula.</p>
+                </div>
+                <div class="feat-item">
+                    <span>📚</span>
+                    <h4>Materiales</h4>
+                    <p>Acceso directo a guías de estudio, quizzes y recursos digitales.</p>
+                </div>
+                <div class="feat-item">
+                    <span>📢</span>
+                    <h4>Avisos</h4>
+                    <p>Mantente informado con los últimos comunicados de la institución.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado Derecho: Formulario -->
+        <div class="login-form-side">
+            <h2>Iniciar Sesión</h2>
+            <p class="subtitle">Ingresa tus credenciales para continuar</p>
+
+            <div class="role-tabs">
+                <button class="role-tab active" id="role-alumno" onclick="setRole('alumno')">Soy Alumno</button>
+                <button class="role-tab" id="role-maestro" onclick="setRole('maestro')">Soy Maestro</button>
+            </div>
+
+            <div id="loginError" class="login-error">
+                <!-- llando  vía JS -->
+            </div>
+
+            <div class="input-group">
+                <label for="matricula">Matrícula</label>
+                <input type="text" id="matricula" placeholder="Ej: A001 o M001" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+
+            <button class="btn-primary" onclick="handleLogin()">Ingresar →</button>
+
+            <p class="login-hint"
+                style="margin-top: 2rem; color: var(--text-dim); font-size: 0.8rem; text-align: center;">
+                Demo Alumno: <code>A001 / 1234</code> <br>
+                Demo Maestro: <code>M001 / admin</code>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        let currentRole = 'alumno';
+
+        function setRole(role) {
+            currentRole = role;
+            document.querySelectorAll('.role-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('role-' + role).classList.add('active');
+
+            // Limpiar errores al cambiar
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.style.display = 'none';
+        }
+
+        async function handleLogin() {
+            const mat = document.getElementById('matricula').value.trim();
+            const pass = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!mat || !pass) {
+                showError('Por favor completa todos los campos.');
+                return;
+            }
+
+            const success = auth.login(mat, pass, currentRole);
+            if (!success) {
+                showError('Matrícula o contraseña incorrecta para este rol.');
+            }
+        }
+
+        function showError(msg) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+            errorDiv.style.padding = '0.8rem';
+            errorDiv.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
+            errorDiv.style.color = '#fca5a5';
+            errorDiv.style.borderRadius = '12px';
+            errorDiv.style.marginBottom = '1.5rem';
+            errorDiv.style.fontSize = '0.85rem';
+        }
+
+        // Enter para login
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+    </script>
+</body>
+
+</html>

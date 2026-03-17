@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Alumno — Preparatoria CUPN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/prepa.css">
+</head>
+
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Flotante -->
+        <nav class="nav-sidebar">
+            <div class="nav-brand-area">
+                <div class="brand-small">CUPN <span>Prepa</span></div>
+            </div>
+
+            <div class="nav-user-area">
+                <div class="user-flex">
+                    <div class="avatar-circle" id="sidebarAvatar">?</div>
+                    <div class="user-meta">
+                        <h4 id="sidebarName">Cargando...</h4>
+                        <span id="sidebarMatricula">Matr: —</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-links-area">
+                <button class="nav-link-item active" id="nav-inicio" onclick="showPage('inicio')">
+                    <span class="icon">🏠</span> Inicio
+                </button>
+                <button class="nav-link-item" id="nav-horario" onclick="showPage('horario')">
+                    <span class="icon">📅</span> Mi Horario
+                </button>
+                <button class="nav-link-item" id="nav-calificaciones" onclick="showPage('calificaciones')">
+                    <span class="icon">📊</span> Calificaciones
+                </button>
+                <button class="nav-link-item" id="nav-material" onclick="showPage('material')">
+                    <span class="icon">📚</span> Materiales
+                </button>
+                <button class="nav-link-item" id="nav-avisos" onclick="showPage('avisos')">
+                    <span class="icon">📢</span> Avisos
+                </button>
+                <button class="nav-link-item" id="nav-perfil" onclick="showPage('perfil')">
+                    <span class="icon">👤</span> Mi Perfil
+                </button>
+
+                <button class="nav-link-item logout" onclick="auth.logout()">
+                    <span class="icon">🚪</span> Salir
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header Dinámico -->
+            <header class="dash-header">
+                <div style="display: flex; align-items: flex-end;">
+                    <div>
+                        <h1 id="pageTitle">Inicio</h1>
+                        <p id="pageSubtitle" style="margin-top: 0.5rem;">Resumen académico general</p>
+                    </div>
+                    <div id="groupBadge" class="group-tag" style="margin-bottom: 0.5rem; margin-left: 2rem;">—</div>
+                </div>
+                <div class="topbar-date" id="topbarDate">16 de marzo de 2026</div>
+            </header>
+
+            <!-- SECCIÓN  INICIO -->
+            <section id="page-inicio" class="section-body active">
+                <div style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;" id="welcomeMsg">¡Hola de nuevo! 👋</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Aquí tienes un resumen de tu situación
+                        académica hoy.</p>
+                </div>
+
+                <div class="metrics-row" id="summaryGrid">
+                    <!-- Dinámico vía JS -->
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem;">
+                    <div class="table-container">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem;">📢 Avisos Recientes</h3>
+                        <div id="recentAvisos" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <!-- Dinámico -->
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem;">📅 Clases de Hoy</h3>
+                        <div id="todayClasses" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <!-- Dinámico -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: HORARIO -->
+            <section id="page-horario" class="section-body">
+                <div class="table-container">
+                    <div id="timetable" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;">
+                        <!-- Dinámico vía JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: CALIFICACIONES -->
+            <section id="page-calificaciones" class="section-body">
+                <div class="table-container">
+                    <table class="airy-table">
+                        <thead>
+                            <tr>
+                                <th>Materia</th>
+                                <th>P1</th>
+                                <th>P2</th>
+                                <th>P3</th>
+                                <th>Promedio</th>
+                                <th>Docente</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calTableBody">
+                            <!-- Dinámico -->
+                        </tbody>
+                        <tfoot id="calTableFoot">
+                            <!-- Dinámico -->
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: MATERIAL -->
+            <section id="page-material" class="section-body">
+                <div class="material-header-actions"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; gap: 2rem;">
+                    <div class="search-bar" style="position: relative; flex: 1; max-width: 500px;">
+                        <span class="search-icon"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-dim);">🔍</span>
+                        <input type="text" id="materialSearchInput" placeholder="Buscar materia o guía..."
+                            style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-pill); color: #fff; font-size: 0.9rem;">
+                        <div id="materialSearchResults" class="search-results-overlay"
+                            style="display: none; position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; background: var(--bg-surface); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 100; max-height: 300px; overflow-y: auto; padding: 1rem;">
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="breadcrumbs" id="materialBreadcrumbs"
+                    style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; color: var(--text-muted); font-size: 0.9rem;">
+                    <!-- Dinámico -->
+                </nav>
+
+                <div class="materia-selector" id="materiaChips" style="margin-bottom: 2rem;">
+                    <!-- Chips dinámicos -->
+                </div>
+                <div class="guides-grid" id="guidesGrid">
+                    <!-- Dinámico -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN: AVISOS -->
+            <section id="page-avisos" class="section-body">
+                <div id="avisosList" style="display: flex; flex-direction: column; gap: 2rem; max-width: 800px;">
+                    <!-- Dinámico -->
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PERFIL -->
+            <section id="page-perfil" class="section-body">
+                <div class="table-container" id="profileCard" style="max-width: 600px; padding: 3rem;">
+                    <!-- Dinámico -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 999;"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/alumno.js"></script>
+</body>
+
+</html>
